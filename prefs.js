@@ -81,9 +81,9 @@ class MainPage extends Adw.PreferencesPage {
       [1, _('Only height')],
       [2, _('Only width')],
       [3, _('Never change size')],
-      [4, _('Both on second second move')],
+      [4, _('Both on second move')],
       [5, _('Height on second move')],
-      [6, _('Wiidth on second move')],
+      [6, _('Width on second move')],
     ];
 
     let selectMe = 0;
@@ -174,16 +174,16 @@ class PositionPage extends Adw.PreferencesPage {
 
     const groups = [
       {
-        title: 'North height',
+        title: _('North height'),
         config: 'north-height-',
       }, {
-        title: 'South height',
+        title: _('South height'),
         config: 'south-height-',
       }, {
-        title: 'West width',
+        title: _('West width'),
         config: 'left-side-widths-',
       }, {
-        title: 'West height',
+        title: _('East width'),
         config: 'right-side-widths-',
       },
     ];
@@ -225,18 +225,12 @@ class KeyboardSettings extends Adw.PreferencesPage {
     this.keyController = null;
     this.keyPressedHandler = null;
 
-    const group = new Adw.PreferencesGroup({
-      title: _('Width and height to use if window is moved to the center'),
-    });
-
-    this.add(group);
-
     const keyboardGroup = new Adw.PreferencesGroup({
       title: _('Keyboard Shortcuts'),
       description: _('Click “Edit”, then press a key combination. Press Backspace or Escape to clear.'),
     });
 
-    group.add(keyboardGroup);
+    this.add(keyboardGroup);
 
     const bindings = {
       'put-to-corner-ne': _('Move to top right corner'),

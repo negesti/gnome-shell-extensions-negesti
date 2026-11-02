@@ -116,8 +116,7 @@ export default class PutWindowUtils {
   }
 
   getBoolean(name, defaultValue) {
-    let ret = defaultValue;
-    ret = this._settingsObject.get_boolean(name);
+    let ret = this._settingsObject.get_boolean(name);
     if (ret === undefined || ret === null) {
       ret = defaultValue;
     }

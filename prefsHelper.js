@@ -4,7 +4,7 @@ import GObject from 'gi://GObject';
 import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 /**
- * Create a Adw.ActionRow with the and update the int value of the given config
+ * Create an Adw.ActionRow with a Gtk.Scale (aka slider) to update the int value of the given config
  *
  * @param {PutWindowUtils} utils
  * @param {string} configName
@@ -65,7 +65,7 @@ export const IdValueComboItem = GObject.registerClass({
       '0'
     ),
   },
-}, class IdValueComboItem extends GObject.Object {
+}, class extends GObject.Object {
   constructor(constructProperties = {}) {
     super(constructProperties);
   }

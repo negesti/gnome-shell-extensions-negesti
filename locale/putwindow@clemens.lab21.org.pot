@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-21 09:17+0200\n"
+"POT-Creation-Date: 2026-11-02 17:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -78,7 +78,7 @@ msgid "Never change size"
 msgstr ""
 
 #: prefs.js:84
-msgid "Both on second second move"
+msgid "Both on second move"
 msgstr ""
 
 #: prefs.js:85
@@ -86,7 +86,7 @@ msgid "Height on second move"
 msgstr ""
 
 #: prefs.js:86
-msgid "Wiidth on second move"
+msgid "Width on second move"
 msgstr ""
 
 #: prefs.js:101
@@ -97,106 +97,122 @@ msgstr ""
 msgid "Adjust window width and height when moved to corner?"
 msgstr ""
 
-#: prefs.js:128
+#: prefs.js:127
 msgid "Center"
 msgstr ""
 
-#: prefs.js:138 prefs.js:230
+#: prefs.js:137
 msgid "Width and height to use if window is moved to the center"
 msgstr ""
 
-#: prefs.js:143
+#: prefs.js:142
 msgid ""
 "Maximize the window on first move and restore original size and position on "
 "second."
 msgstr ""
 
-#: prefs.js:148
+#: prefs.js:147
 msgid "Keep width when moving from center to south or north"
 msgstr ""
 
-#: prefs.js:172
+#: prefs.js:171
 msgid "Width & Height"
 msgstr ""
 
-#: prefs.js:192
+#: prefs.js:177
+msgid "North height"
+msgstr ""
+
+#: prefs.js:180
+msgid "South height"
+msgstr ""
+
+#: prefs.js:183
+msgid "West width"
+msgstr ""
+
+#: prefs.js:186
+msgid "East width"
+msgstr ""
+
+#: prefs.js:191
 msgid "First"
 msgstr ""
 
-#: prefs.js:192
+#: prefs.js:191
 msgid "Second"
 msgstr ""
 
-#: prefs.js:192
+#: prefs.js:191
 msgid "Third"
 msgstr ""
 
-#: prefs.js:221 prefs.js:236
+#: prefs.js:220 prefs.js:229
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: prefs.js:237
+#: prefs.js:230
 msgid ""
 "Click “Edit”, then press a key combination. Press Backspace or Escape to "
 "clear."
 msgstr ""
 
-#: prefs.js:243
+#: prefs.js:236
 msgid "Move to top right corner"
 msgstr ""
 
-#: prefs.js:244
+#: prefs.js:237
 msgid "Move to top left corner"
 msgstr ""
 
-#: prefs.js:245
+#: prefs.js:238
 msgid "Move to bottom right corner"
 msgstr ""
 
-#: prefs.js:246
+#: prefs.js:239
 msgid "Move to bottom left corner"
 msgstr ""
 
-#: prefs.js:247
+#: prefs.js:240
 msgid "Move to top"
 msgstr ""
 
-#: prefs.js:248
+#: prefs.js:241
 msgid "Move to right"
 msgstr ""
 
-#: prefs.js:249
+#: prefs.js:242
 msgid "Move to bottom"
 msgstr ""
 
-#: prefs.js:250
+#: prefs.js:243
 msgid "Move to left"
 msgstr ""
 
-#: prefs.js:251
+#: prefs.js:244
 msgid "Move to center/maximize"
 msgstr ""
 
-#: prefs.js:252
+#: prefs.js:245
 msgid "Move to the left screen"
 msgstr ""
 
-#: prefs.js:253
+#: prefs.js:246
 msgid "Move to the right screen"
 msgstr ""
 
-#: prefs.js:254
+#: prefs.js:247
 msgid "Move to the previous screen"
 msgstr ""
 
-#: prefs.js:255
+#: prefs.js:248
 msgid "Move to the next screen"
 msgstr ""
 
-#: prefs.js:284 prefs.js:311
+#: prefs.js:277 prefs.js:304
 msgid "Edit"
 msgstr ""
 
-#: prefs.js:326
+#: prefs.js:319
 msgid "Press keys…"
 msgstr ""

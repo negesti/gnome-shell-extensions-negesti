@@ -69,7 +69,7 @@ class MoveWindow {
       this._addKeyBinding(`put-to-${directions[i]}-screen`, settings, this.moveToScreen.bind(this, directions[i]));
     }
 
-    // move to center. fix 2 screen setup and resize to 50% 50%
+    // move to center. fix 2 screen setup and resize to 50%/50%
     this._addKeyBinding('put-to-center', settings,
       () => {
         this.moveFocused('c');
@@ -163,7 +163,7 @@ class MoveWindow {
       s.y = s.geomY;
     }
 
-    let i = 0;
+    let i;
     let widths  = this._utils.getWestWidths();
     s.west = [];
     for (i = 0; i < widths.length; i++) {
@@ -363,7 +363,7 @@ class MoveWindow {
     if (win.maximized_horizontally &&
         !win.maximized_vertically &&
         this._utils.getBoolean(PutWindowUtils.INTELLIGENT_CORNER_MOVEMENT, false)) {
-      // currently at the left side (WEST)
+      // currently on the left side (WEST)
       if (pos.y === s.y) {
         this._moveToCorner(win, screenIndex, `n${direction}`, false, true, true);
       } else {
@@ -409,12 +409,12 @@ class MoveWindow {
     }
 
     if (moveToOtherScreen && canMoveScreen && !this._utils.getBoolean(PutWindowUtils.ALWAYS_USE_WIDTHS)) {
-      // moved in this direction more then once, if a screen exists, move the window there
+      // moved in this direction more than once, if a screen exists, move the window there
       if (useIndex > 1) {
-        // the window was moved here from an other screen, just resize it
+        // the window was moved here from another screen, just resize it
         useIndex = 0;
       } else {
-        // moving to other screen is possible, move to screen and resize afterwards
+        // moving to other screen is possible, move to screen and resize afterward
         this._moveToScreen(direction);
         this._moveFocused(otherDirection);
         return;
@@ -430,13 +430,11 @@ class MoveWindow {
 
   _moveNorthSouth(win, screenIndex, direction) {
     const s = this._screens[screenIndex];
-
     const pos = win.get_frame_rect();
-    const sizes = direction === 'n' ? s.north : s.south;
 
     if (win.maximized_vertically && !win.maximized_horizontally &&
         this._utils.getBoolean(PutWindowUtils.INTELLIGENT_CORNER_MOVEMENT, false)) {
-      // currently at the left side (WEST)
+      // currently on the left side (WEST)
       if (pos.x === s.x) {
         this._moveToCorner(win, screenIndex, `w${direction}`, true, false, true);
       } else {
@@ -444,6 +442,8 @@ class MoveWindow {
       }
       return;
     }
+
+    const sizes = direction === 'n' ? s.north : s.south;
 
     let useIndex = 0;
     for (let i = 0; i < sizes.length; i++) {
@@ -463,12 +463,12 @@ class MoveWindow {
     }
 
     if (useIndex > 0 && canMoveScreen && !this._utils.getBoolean(PutWindowUtils.ALWAYS_USE_WIDTHS)) {
-      // moved in this direction more then once, if a screen exists, move the window there
+      // moved in this direction more than once, if a screen exists, move the window there
       if (useIndex > 1) {
-        // the window was moved here from an other screen, just resize it
+        // the window was moved here from another screen, just resize it
         useIndex = 0;
       } else {
-        // moving to other screen is possible, move to screen and resize afterwards
+        // moving to other screen is possible, move to screen and resize afterward
         this._moveToScreen(screenMoveDirection);
         this._moveFocused(direction === 's' ? 'n' : 's');
         return;
@@ -491,8 +491,7 @@ class MoveWindow {
     return this._samePoint(w, pos.width) && this._samePoint(x, pos.x);
   }
 
-  _moveToCorner(win, screenIndex, direction, keepWidth, keepHeight, ignoreCornerSettings) {
-    ignoreCornerSettings = ignoreCornerSettings || false;
+  _moveToCorner(win, screenIndex, direction, keepWidth, keepHeight, ignoreCornerSettings = false) {
     keepWidth = keepWidth || false;
     keepHeight = keepHeight || false;
 
@@ -556,8 +555,8 @@ class MoveWindow {
 
 
     // no special handling for first time move
-    if (ignoreCornerSettings) { // || !this._utils.changeCornerFirstTime()) {
-      // window was moved to an other corner
+    if (ignoreCornerSettings) { 
+      // window was moved to another corner
       if ((!keepHeight && !keepWidth) && (!sameWidth || !sameHeight)) {
         useWidth = 0;
         useHeight = 0;
@@ -710,7 +709,7 @@ class MoveWindow {
    * @param {string} where
    */
   moveFocused(where) {
-    let config = '';
+    let config;
 
     if ('e,s,w,n'.indexOf(where) !== -1) {
       config = `put-to-side-${where}`;
@@ -768,14 +767,14 @@ class MoveWindow {
     let unMaximizeFlags = 0;
     if (height < 0) {
       maximizeFlags |= Meta.MaximizeFlags.VERTICAL;
-      height = 400; // dont resize to width, -1
+      height = 400; // don't resize to width, -1
     } else {
       unMaximizeFlags |= Meta.MaximizeFlags.VERTICAL;
     }
 
     if (width < 0) {
       maximizeFlags |= Meta.MaximizeFlags.HORIZONTAL;
-      width = 400;  // dont resize to height, -1
+      width = 400;  // don't resize to height, -1
     } else {
       unMaximizeFlags |= Meta.MaximizeFlags.HORIZONTAL;
     }
